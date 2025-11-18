@@ -1,0 +1,52 @@
+# Example configuration file for Telegram News Feed Bot
+# Copy this file to config.toml and fill in your credentials
+
+[general]
+# Check interval in minutes (for continuous mode)
+check_interval_minutes = 60
+
+[telegram]
+# Get your bot token from @BotFather on Telegram
+bot_token = "YOUR_TELEGRAM_BOT_TOKEN"
+# Your channel ID (can be @channel_name or numeric ID like -1001234567890)
+channel_id = "@your_channel"
+
+[llm]
+# LLM provider: "openrouter" or "gemini"
+provider = "openrouter"
+# API key for the chosen provider
+api_key = "YOUR_API_KEY"
+# Model to use (examples below)
+# OpenRouter: "anthropic/claude-3-sonnet", "openai/gpt-4-turbo"
+# Gemini: "gemini-pro", "gemini-1.5-pro"
+model = "anthropic/claude-3-sonnet"
+# Maximum tokens for summary generation
+max_tokens = 2000
+
+# News sources configuration
+[sources]
+
+# Reddit sources - add as many as you want
+[[sources.reddit]]
+subreddit = "technology"
+limit = 10
+
+[[sources.reddit]]
+subreddit = "programming"
+limit = 5
+
+# RSS feeds - add any RSS feed URL
+[[sources.rss_feeds]]
+name = "TechCrunch"
+url = "https://techcrunch.com/feed/"
+limit = 10
+
+[[sources.rss_feeds]]
+name = "Hacker News"
+url = "https://news.ycombinator.com/rss"
+limit = 10
+
+[[sources.rss_feeds]]
+name = "The Verge"
+url = "https://www.theverge.com/rss/index.xml"
+limit = 5

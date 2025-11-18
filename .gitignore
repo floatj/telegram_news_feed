@@ -1,0 +1,17 @@
+# Rust
+/target
+Cargo.lock
+
+# Configuration files with secrets
+config.toml
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
